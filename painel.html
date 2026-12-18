@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Painel da Mônica · Cardápio</title>
+<meta name="theme-color" content="#5E3F8F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Josefin+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .painel { max-width: 560px; margin: 0 auto; padding: 0 16px 40px; }
+  .passo { background: var(--creme); border-radius: 22px; padding: 18px; margin-top: 16px; }
+  .passo.lilas { background: var(--lilas); }
+  .passo h2 { margin: 0 0 6px; color: var(--roxo); font-size: 21px; }
+  .passo p, .passo li { margin: 6px 0; }
+  .passo ol { padding-left: 22px; margin: 6px 0 12px; }
+  .grande { display: block; text-align: center; width: 100%; font-size: 18px; padding: 15px 20px 13px; border: 0; cursor: pointer; font-family: inherit; margin-top: 10px; }
+  .dica { font-size: 14px; color: #7a6458; }
+  /* cartão do QR code (é o que sai na impressão) */
+  .cartao { background: #fff; border-radius: 22px; padding: 22px 18px; text-align: center; margin-top: 12px; border: 3px solid var(--roxo); }
+  .cartao .sobre { color: var(--roxo); }
+  .cartao h3 { font-family: "Dancing Script", cursive; color: var(--nome); font-size: 52px; margin: 0; line-height: 1.05; }
+  .cartao .chamada { font-weight: 700; color: var(--roxo); font-size: 20px; margin: 10px 0 6px; }
+  .cartao #qr { width: 230px; height: 230px; margin: 6px auto; }
+  .cartao #qr svg { width: 100%; height: 100%; display: block; }
+  .cartao .link { font-size: 13px; color: #7a6458; word-break: break-all; margin: 6px 0 0; }
+  @media print {
+    @page { size: A4; margin: 18mm; }
+    body { background: #fff; }
+    .topo, .passo > :not(.cartao), .nao-imprime { display: none !important; }
+    .painel, .passo { padding: 0; margin: 0; background: none; max-width: none; }
+    .cartao { border-width: 4px; padding: 40px 30px; margin: 0 auto; max-width: 150mm; }
+    .cartao h3 { font-size: 80px; }
+    .cartao .chamada { font-size: 28px; }
+    .cartao #qr { width: 110mm; height: 110mm; }
+    .cartao .link { font-size: 14px; }
+  }
+</style>
+</head>
+<body>
+  <header class="topo">
+    <p class="sobre">PAINEL DA</p>
+    <h1>Mônica</h1>
+    <p>Tudo o que você precisa para cuidar do cardápio, direto pelo celular.</p>
+  </header>
+
+  <main class="painel">
+    <section class="passo nao-imprime">
+      <h2>1. Mudar preços ou itens</h2>
+      <ol>
+        <li>Toque no botão abaixo. A planilha abre no app <b>Planilhas Google</b>.</li>
+        <li>Toque na célula do <b>Preço</b> e escreva só o número (ex.: <b>12</b> ou <b>12,50</b>).</li>
+        <li>Acabou algum item? Na coluna <b>Disponível?</b> escolha <b>NÃO</b> e ele some do cardápio.</li>
+        <li>Pronto! Não precisa salvar: o Google salva sozinho.</li>
+      </ol>
+      <a class="botao grande" id="abrir-planilha" target="_blank" rel="noopener">✏️ Abrir a planilha de preços</a>
+      <p class="dica">Em até 1 minuto o cardápio já mostra o preço novo. Cada linha da planilha tem uma explicação na última coluna (💡).</p>
+    </section>
+
+    <section class="passo lilas nao-imprime">
+      <h2>2. Conferir como ficou</h2>
+      <p>Veja o cardápio do jeitinho que o cliente vê.</p>
+      <a class="botao grande" id="ver-cardapio" target="_blank" rel="noopener">👀 Ver o cardápio</a>
+    </section>
+
+    <section class="passo">
+      <h2 class="nao-imprime">3. QR code para os clientes</h2>
+      <p class="nao-imprime">Este QR code <b>nunca muda</b>. Imprima uma vez e deixe no balcão e nas mesas. Quando você trocar um preço, o cliente já vê o valor novo.</p>
+      <div class="cartao" id="cartao">
+        <p class="sobre">CARDÁPIO</p>
+        <h3>Mônica Lanches</h3>
+        <p class="chamada">Aponte a câmera e veja o cardápio</p>
+        <div id="qr" role="img" aria-label="QR code do cardápio"></div>
+        <p class="link" id="link"></p>
+      </div>
+      <button class="botao grande nao-imprime" id="imprimir">🖨️ Imprimir ou salvar em PDF</button>
+      <button class="botao claro grande nao-imprime" id="baixar">⬇️ Baixar só o QR code (imagem)</button>
+      <p class="dica nao-imprime">No celular, em "Imprimir" escolha <b>Salvar como PDF</b> para guardar o arquivo ou mandar para a gráfica.</p>
+    </section>
+  </main>
+
+  <script src="assets/config.js"></script>
+  <script src="assets/qrcode.js"></script>
+  <script>
+  (function () {
+    var CFG = window.CARDAPIO_CONFIG;
+    var url = CFG.enderecoPublico;
+    document.getElementById("abrir-planilha").href =
+      "https://docs.google.com/spreadsheets/d/" + CFG.planilhaId + "/edit#gid=" + CFG.abaCardapio;
+    document.getElementById("ver-cardapio").href = url;
+    document.getElementById("link").textContent = url.replace(/^https:\/\//, "");
+
+    var qr = qrcode(0, "M");
+    qr.addData(url);
+    qr.make();
+    document.getElementById("qr").innerHTML = qr.createSvgTag({ cellSize: 8, margin: 2, scalable: true });
+
+    document.getElementById("imprimir").addEventListener("click", function () { window.print(); });
+
+    document.getElementById("baixar").addEventListener("click", function () {
+      var n = qr.getModuleCount(), cel = 24, m = 4 * cel, lado = n * cel + 2 * m;
+      var c = document.createElement("canvas"); c.width = c.height = lado;
+      var g = c.getContext("2d");
+      g.fillStyle = "#fff"; g.fillRect(0, 0, lado, lado);
+      g.fillStyle = "#000";
+      for (var r = 0; r < n; r++) for (var k = 0; k < n; k++)
+        if (qr.isDark(r, k)) g.fillRect(m + k * cel, m + r * cel, cel, cel);
+      var a = document.createElement("a");
+      a.download = "qrcode-cardapio-monica-lanches.png";
+      a.href = c.toDataURL("image/png");
+      document.body.appendChild(a); a.click(); a.remove();
+    });
+  })();
+  </script>
+</body>
+</html>
