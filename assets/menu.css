@@ -1,0 +1,91 @@
+/* Visual do cardápio v2 (amarelo e lilás), adaptado para celular */
+:root {
+  --amarelo: #FCE38A; --creme: #FFFBEF; --lilas: #F1E8FB; --roxo: #5E3F8F;
+  --nome: #6A4A98; --texto: #4A3426; --texto2: #6B4E3D; --preco: #7A3FA0;
+  --losango: #B9A2DE; --pontos: #D9BF8C; --lilas-claro: #EDE2FB;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--amarelo); color: var(--texto); font-family: "Josefin Sans", system-ui, sans-serif; font-weight: 700; }
+
+.folha { position: relative; overflow: hidden; max-width: 860px; margin: 0 auto; padding-bottom: 6px; }
+.circulo { position: absolute; border-radius: 50%; border: 2px solid rgba(255,251,239,.7); pointer-events: none; }
+.c1 { left: -120px; top: 420px; width: 340px; height: 340px; }
+.c2 { right: -140px; top: 260px; width: 380px; height: 380px; }
+.folhas { position: absolute; top: 0; width: 128px; height: 122px; pointer-events: none; }
+.folhas.esq { left: 0; }
+.folhas.dir { right: 0; transform: scaleX(-1); }
+
+/* cabeçalho */
+.topo { position: relative; text-align: center; padding: 22px 16px 14px; }
+.sobre { display: flex; justify-content: center; align-items: center; gap: 14px; font-size: 18px; letter-spacing: .5em; }
+.sobre span:nth-child(2) { padding-left: .5em; }
+.traco { width: 50px; height: 2px; background: var(--nome); display: inline-block; }
+h1 { margin: 0; font-family: "Dancing Script", cursive; font-weight: 700; font-size: 80px; line-height: 1.1; color: var(--nome); text-shadow: 3px 3px 0 var(--creme); }
+.frase { margin: 0; font-size: 11.5px; letter-spacing: .3em; }
+.frase:empty { display: none; }
+.aviso { margin: 12px auto 0; max-width: 520px; background: var(--roxo); color: var(--amarelo); border-radius: 999px; padding: 9px 22px 7px; font-size: 16px; }
+
+/* painéis de topo arredondado */
+.paineis { position: relative; display: flex; gap: 20px; padding: 0 28px; align-items: stretch; }
+.painel { flex: 1; min-width: 0; border-radius: 42px 42px 0 0; padding: 22px 24px 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+.painel:empty { display: none; }
+.creme { background: var(--creme); }
+.lilas { background: var(--lilas); }
+.painel h2 { margin: 0 0 4px; display: flex; justify-content: center; align-items: center; gap: 10px; font-size: 21px; letter-spacing: .2em; text-transform: uppercase; }
+.losango { width: 7px; height: 7px; background: var(--losango); transform: rotate(45deg); flex: none; }
+.item { padding: 6px 0; }
+.linha { display: flex; align-items: baseline; }
+.nome { font-size: 18px; line-height: 1.2; }
+.pontos { flex: 1; min-width: 12px; margin: 0 7px; border-bottom: 2px dotted var(--pontos); }
+.preco { font-size: 18px; color: var(--preco); white-space: nowrap; }
+.preco.consulte { font-size: 15px; font-style: italic; font-weight: 600; }
+.det { margin-top: 2px; font-weight: 600; font-size: 12.5px; line-height: 1.3; color: var(--texto2); }
+.recado { margin-top: 3px; font-weight: 600; font-size: 12.5px; line-height: 1.3; color: var(--texto2); text-align: center; }
+.selos { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; margin-top: 5px; }
+.selos span { font-weight: 600; font-size: 13px; line-height: 1; background: var(--creme); border: 1.5px solid var(--losango); border-radius: 999px; padding: 5px 10px 3px; }
+.carregando { text-align: center; color: var(--roxo); }
+
+/* faixa de bebidas em seta */
+.faixa { position: relative; margin: 0 14px 0 28px; background: var(--roxo); clip-path: polygon(0 0, calc(100% - 32px) 0, 100% 50%, calc(100% - 32px) 100%, 0 100%); padding: 14px 62px 14px 32px; color: var(--creme); }
+.faixa-titulo { display: flex; justify-content: center; align-items: center; gap: 14px; margin-bottom: 6px; }
+.faixa-titulo .traco { width: 56px; background: var(--amarelo); }
+.faixa h2 { margin: 0; font-size: 22px; letter-spacing: .26em; color: var(--amarelo); }
+.faixa-colunas { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); column-gap: 40px; row-gap: 10px; }
+.faixa h3 { margin: 0 0 2px; font-size: 12px; letter-spacing: .24em; color: var(--lilas-claro); text-transform: uppercase; }
+.faixa .item { padding: 4px 0; }
+.faixa .nome { color: var(--creme); }
+.faixa .pontos { border-bottom-color: rgba(255,251,239,.45); }
+.faixa .preco { color: var(--amarelo); }
+.faixa .det, .faixa .recado { color: var(--lilas-claro); }
+.faixa .selos span { color: var(--texto); }
+
+/* adicional e rodapé */
+.selo-wrap { position: relative; margin: 12px 28px 0; display: flex; justify-content: center; }
+.selo { margin: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 12px; background: var(--creme); border: 2px dashed var(--losango); border-radius: 999px; padding: 7px 24px 5px; font-size: 16px; text-align: center; }
+.selo b { color: var(--preco); }
+.rodape { position: relative; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px 16px; padding: 12px 16px 10px; }
+.pilula { display: flex; align-items: center; gap: 9px; background: var(--roxo); border-radius: 999px; padding: 11px 22px 9px; color: var(--creme); font-size: 18px; letter-spacing: .04em; text-decoration: none; min-height: 44px; }
+.pilula[hidden] { display: none; }
+.bom { font-family: "Dancing Script", cursive; font-size: 32px; line-height: 1; color: var(--nome); white-space: nowrap; }
+.extra { position: relative; text-align: center; font-size: 15px; padding: 0 16px 18px; }
+.extra p { margin: 4px 0; }
+
+/* celular: painéis empilhados, faixa em uma coluna */
+@media (max-width: 680px) {
+  .folhas { width: 64px; height: 61px; }
+  .topo { padding-top: 30px; }
+  h1 { font-size: clamp(48px, 15vw, 72px); }
+  .sobre { font-size: 15px; }
+  .traco { width: 34px; }
+  .frase { font-size: 10px; letter-spacing: .18em; padding: 0 20px; }
+  .paineis { flex-direction: column; padding: 0 12px; gap: 14px; }
+  .painel { border-radius: 36px 36px 0 0; padding: 20px 18px 14px; gap: 18px; }
+  .painel h2 { font-size: 19px; }
+  .nome, .preco { font-size: 17px; }
+  .faixa { margin: 14px 4px 0 12px; padding: 14px 46px 14px 18px; clip-path: polygon(0 0, calc(100% - 24px) 0, 100% 50%, calc(100% - 24px) 100%, 0 100%); }
+  .faixa-colunas { grid-template-columns: minmax(0,1fr); }
+  .selo-wrap { margin: 14px 12px 0; }
+  .selo { font-size: 14px; border-radius: 22px; padding: 8px 16px 6px; }
+  .pilula { font-size: 16px; }
+}
