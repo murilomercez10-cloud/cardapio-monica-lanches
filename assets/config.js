@@ -10,5 +10,5 @@ window.CARDAPIO_CONFIG = {
   abaCardapio: "479969007",
   abaInformacoes: "2",
   // Endereço público do cardápio (usado no QR code)
-  enderecoPublico: "https://murilomercez10-cloud.github.io/cardapio-monica-lanches/"
+  enderecoPublico: "https://murilomercez10-cloud.github.io/monicalanches/"
 };
